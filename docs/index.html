@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rice NUE Research Kit · 文档站</title>
+<style>
+:root{
+  --bg:#f7f8fa; --panel:#ffffff; --ink:#1f2329; --muted:#6b7280;
+  --line:#e5e7eb; --accent:#2563eb; --accent-soft:#eff4ff;
+  --code-bg:#f3f4f6; --green:#16a34a; --amber:#d97706; --purple:#7c3aed;
+  --red:#dc2626; --teal:#0d9488;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.75;font-size:15px}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:260px;flex:0 0 260px;background:var(--panel);border-right:1px solid var(--line);
+  position:sticky;top:0;height:100vh;overflow-y:auto;padding:24px 0}
+.brand{padding:0 22px 18px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.brand h1{font-size:17px;margin:0 0 6px;font-weight:600}
+.brand a{color:var(--accent);text-decoration:none;font-size:12px;word-break:break-all}
+.brand p{margin:8px 0 0;font-size:12px;color:var(--muted)}
+.nav-title{padding:10px 22px 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.nav-item{display:flex;align-items:center;gap:9px;padding:9px 22px;color:var(--ink);text-decoration:none;
+  font-size:13.5px;border-left:3px solid transparent;transition:background .15s}
+.nav-item:hover{background:var(--accent-soft)}
+.nav-item.active{background:var(--accent-soft);border-left-color:var(--accent);color:var(--accent);font-weight:600}
+.nav-dot{width:8px;height:8px;border-radius:50%;flex:0 0 8px;background:var(--muted)}
+.nav-home{background:var(--accent)} .nav-tool{background:var(--green)}
+.nav-ref{background:var(--teal)} .nav-report{background:var(--purple)}
+.nav-code{background:var(--amber)} .nav-check{background:var(--red)}
+.main{flex:1;min-width:0;padding:0 0 80px}
+.topbar{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);padding:14px 40px;display:flex;justify-content:space-between;align-items:center}
+.topbar .t{font-size:14px;font-weight:600}
+.topbar .s{font-size:12px;color:var(--muted)}
+.wrap{max-width:900px;margin:0 auto;padding:0 40px}
+.doc{padding-top:36px;scroll-margin-top:64px}
+.doc-label{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:var(--muted);
+  background:var(--code-bg);display:inline-block;padding:3px 9px;border-radius:5px;margin-bottom:14px}
+.markdown-body{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:26px 30px}
+.markdown-body h1{font-size:24px;margin:0 0 16px;padding-bottom:12px;border-bottom:2px solid var(--accent)}
+.markdown-body h2{font-size:19px;margin:26px 0 12px;padding-left:11px;border-left:4px solid var(--accent)}
+.markdown-body h3{font-size:16px;margin:20px 0 8px;color:#374151}
+.markdown-body h4{font-size:14.5px;margin:16px 0 6px}
+.markdown-body p{margin:10px 0}
+.markdown-body ul,.markdown-body ol{padding-left:24px;margin:10px 0}
+.markdown-body li{margin:4px 0}
+.markdown-body a{color:var(--accent);text-decoration:none}
+.markdown-body a:hover{text-decoration:underline}
+.markdown-body code{background:var(--code-bg);padding:2px 6px;border-radius:4px;font-size:12.5px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.markdown-body pre{background:#1f2937;color:#e5e7eb;padding:16px 18px;border-radius:9px;overflow-x:auto;margin:14px 0}
+.markdown-body pre code{background:transparent;color:inherit;padding:0;font-size:12.5px}
+.markdown-body table{border-collapse:collapse;width:100%;margin:14px 0;font-size:13.5px;display:block;overflow-x:auto}
+.markdown-body th,.markdown-body td{border:1px solid var(--line);padding:8px 11px;text-align:left;min-width:80px}
+.markdown-body th{background:var(--accent-soft);font-weight:600}
+.markdown-body tr:nth-child(even){background:#fafbfc}
+.markdown-body blockquote{margin:14px 0;padding:10px 16px;background:var(--accent-soft);
+  border-left:4px solid var(--accent);color:#374151;border-radius:0 8px 8px 0}
+.markdown-body blockquote p{margin:0}
+.markdown-body hr{border:none;border-top:1px solid var(--line);margin:24px 0}
+.markdown-body strong{font-weight:600}
+.footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 20px}
+.menu-btn{display:none}
+@media(max-width:820px){
+  .sidebar{position:fixed;left:-260px;transition:left .2s;z-index:30;box-shadow:2px 0 12px rgba(0,0,0,.1)}
+  .sidebar.open{left:0}
+  .menu-btn{display:inline-block;background:none;border:1px solid var(--line);border-radius:6px;
+    padding:5px 10px;font-size:13px;cursor:pointer}
+  .wrap{padding:0 16px} .topbar{padding:12px 16px}
+  .markdown-body{padding:18px 16px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <h1>Rice NUE Research Kit</h1>
+    <a href="https://github.com/xt-xt135/rice-nue-analysis" target="_blank">github.com/xt-xt135/rice-nue-analysis</a>
+    <p>Skill + 文献复现与可靠性验证 · 10 篇文档</p>
+  </div>
+  <div class="nav-title">文档导航</div>
+  <a class="nav-item" href="#doc-0" onclick="setActive(this)"><span class="nav-dot nav-home"></span>项目总览</a>
+<a class="nav-item" href="#doc-1" onclick="setActive(this)"><span class="nav-dot nav-tool"></span>技能 · SKILL.md</a>
+<a class="nav-item" href="#doc-2" onclick="setActive(this)"><span class="nav-dot nav-ref"></span>技能 · 工作流细节</a>
+<a class="nav-item" href="#doc-3" onclick="setActive(this)"><span class="nav-dot nav-ref"></span>技能 · 软件与工具</a>
+<a class="nav-item" href="#doc-4" onclick="setActive(this)"><span class="nav-dot nav-ref"></span>技能 · Protocol与文献</a>
+<a class="nav-item" href="#doc-5" onclick="setActive(this)"><span class="nav-dot nav-report"></span>案例 · 文献分析报告</a>
+<a class="nav-item" href="#doc-6" onclick="setActive(this)"><span class="nav-dot nav-report"></span>案例 · 可复现性评估</a>
+<a class="nav-item" href="#doc-7" onclick="setActive(this)"><span class="nav-dot nav-code"></span>案例 · 复现方案</a>
+<a class="nav-item" href="#doc-8" onclick="setActive(this)"><span class="nav-dot nav-code"></span>案例 · 参数记录</a>
+<a class="nav-item" href="#doc-9" onclick="setActive(this)"><span class="nav-dot nav-check"></span>案例 · 可靠性验证方案</a>
+</aside>
+<main class="main">
+  <div class="topbar">
+    <span class="t">水稻 NUE 数据分析 · 文档站</span>
+    <span><button class="menu-btn" onclick="toggleMenu()">目录</button> &nbsp;<span class="s">Skill + Case study</span></span>
+  </div>
+  <div class="wrap">
+    <section class="doc" id="doc-0"><div class="doc-label">README.md</div><article class="markdown-body"><h1 id="rice-nue-research-kit-skill-paper-reproduction">Rice NUE research kit: skill + paper reproduction</h1>
+<p>An integrated, open resource for rice nitrogen-use efficiency (NUE) research: a reusable data-analysis <strong>skill</strong> plus a worked <strong>case study</strong> that analyzes, reproduces, and validates a 2026 <em>Science Advances</em> paper.</p>
+<p>中文版本见下方。</p>
+<hr />
+<h2 id="what-is-in-this-repo">What is in this repo</h2>
+<pre><code>.
+├── skill/                       # The reusable WorkBuddy skill: rice-nue-analysis
+│   ├── SKILL.md                 # 5-stage NUE workflow decision tree
+│   ├── references/              # Verified software docs, protocols, literature (with DOI/PMID)
+│   └── scripts/nue_metrics.py   # Compute AE/PE/RE/PFP/NUEg/NUEb/NPE from phenotype tables
+│
+└── case-study/                  # Applied analysis of one paper
+    ├── README.md
+    ├── reports/
+    │   ├── 01_文献分析报告.md      # Paper analysis using the skill's 5-stage framework
+    │   └── 02_可复现性评估.md      # Reproducibility assessment (score 6/10)
+    ├── reproduction/            # Layered reproduction package + runnable scripts
+    └── verification/
+        └── 可靠性验证方案.md       # V1-V7 reliability validation designs
+</code></pre>
+<h2 id="part-1-the-skill-skill">Part 1 - The skill (<code>skill/</code>)</h2>
+<p><code>rice-nue-analysis</code> turns "which software / which literature / how to chain them" into a reusable answer. It splits NUE analysis into five composable stages:</p>
+<ol>
+<li><strong>A - Phenotypes &amp; NUE metrics</strong> (AE/PE/RE/PFP/NUEg/NUEb/NPE, BLUP across environments)</li>
+<li><strong>B - Genotype QC &amp; population structure</strong> (PLINK, SNP-Seek / 3K RGP)</li>
+<li><strong>C - Genetic mapping</strong> (GWAS: TASSEL/GAPIT/rMVP/GEMMA/mrMLM; QTL: IciMapping/R-qtl; BSA-seq)</li>
+<li><strong>D - Multi-omics networks</strong> (fastp → HISAT2 → DESeq2/edgeR → WGCNA → Cytoscape)</li>
+<li><strong>E - Functional validation</strong> (15N tracing, root phenotyping, non-invasive ion flux)</li>
+</ol>
+<p><strong>Important fact (to avoid fabrication):</strong> there is currently <strong>no</strong> dedicated Protocol titled "rice NUE data-analysis workflow" in <em>Nature Protocols</em> / <em>Current Protocols</em> / <em>STAR Protocols</em>. Verified protocols are experimental: Bio-protocol e1897, e875 and STAR Protocols 103707 (see <code>skill/references/protocols-and-literature.md</code>).</p>
+<h3 id="install-the-skill">Install the skill</h3>
+<p>Copy the <code>skill/</code> directory into your WorkBuddy user skills folder:</p>
+<pre><code>~/.workbuddy/skills/rice-nue-analysis/
+</code></pre>
+<p>Then the skill triggers automatically on questions about rice NUE, NUE workflows, 15N tracing, etc.</p>
+<h2 id="part-2-the-case-study-case-study">Part 2 - The case study (<code>case-study/</code>)</h2>
+<p><strong>Paper:</strong> Qin Y, Mo Z, Ji Z, et al. <em>Enhancing rice nitrogen-use efficiency through OsMADS2-mediated hormonal cross-talk</em>. <strong>Science Advances</strong> 12(49): eaeh1492 (2026). DOI: <a href="https://doi.org/10.1126/sciadv.aeh1492">10.1126/sciadv.aeh1492</a></p>
+<p><strong>Core finding:</strong> The OsMADS2-OsMADS16 heterodimer directly activates nitrate-transport/assimilation genes and auxin-biosynthesis genes; DELLA protein SLR1 disrupts the heterodimer and GA counteracts this; an indica promoter 3896-bp SV raises OsMADS2 expression, and introgressing the indica haplotype into japonica improves NUE and yield.</p>
+<p><strong>Key reproducibility fact:</strong> the paper states <strong>"This study does not report original code."</strong> Omics data are public (PRJNA1375655 RNA-seq, PRJNA1376258 CUT&amp;Tag, PXD071875 proteomics), but raw phenotype tables are not released and key materials must be requested from the corresponding author. The project therefore uses a <strong>layered reproduction + orthogonal validation</strong> strategy (score 6/10).</p>
+<h3 id="runnable-scripts">Runnable scripts</h3>
+<pre><code class="language-bash">cd case-study/reproduction
+python scripts/n15_uptake.py --demo                          # verify the 15N formula
+python scripts/n15_uptake.py data/n15_example.csv -o results/n15_out.csv
+python scripts/nue_metrics.py --help                         # skill's NUE metric script
+</code></pre>
+<p>Omics scripts (R/shell) require downloading the public datasets first; see <code>case-study/reproduction/README.md</code> and <code>参数记录.md</code>.</p>
+<h3 id="reliability-validation">Reliability validation</h3>
+<p><code>case-study/verification/可靠性验证方案.md</code> defines seven validations (V1-V7): no-code recomputation, trend consistency, multiple-testing (FDR), multi-year/multi-site, precise SV editing for causality, orthogonal reagent replacement, and geographic-correlation robustness. P0 items (V1/V3/V7) can be run immediately with public data.</p>
+<hr />
+<h2 id="_1">中文简介</h2>
+<p>本仓库把两部分整合在一起：</p>
+<ul>
+<li><strong><code>skill/</code></strong>：<code>rice-nue-analysis</code> 技能，把水稻 NUE 数据分析拆成五个可拼装环节（表型指标、基因型 QC、遗传定位、多组学网络、功能验证），附已核实的软件文档、Protocol 与文献（含 DOI/PMID），以及 NUE 指标计算脚本。</li>
+<li><strong><code>case-study/</code></strong>：用该技能分析一篇 2026 年 <em>Science Advances</em> 论文（OsMADS2 介导 GA-生长素交叉对话提升 NUE），产出文献分析报告、可复现性评估、分层复现脚本与 V1-V7 可靠性验证方案。</li>
+</ul>
+<p>论文未提供原始代码，故采用"分层复现 + 正交验证"策略，可复现性评分 6/10。</p>
+<h2 id="license">License</h2>
+<p>MIT for skill code; CC BY-NC 4.0 for case-study analyses derived from the source paper.</p></article></section>
+<section class="doc" id="doc-1"><div class="doc-label">skill/SKILL.md</div><article class="markdown-body"><hr />
+<p>name: rice-nue-analysis
+description: 水稻氮素利用效率（NUE / Nitrogen Use Efficiency）数据分析工作流的领域指南。当用户需要设计或执行水稻 NUE 的 GWAS/QTL 定位、转录组与 WGCNA 网络、¹⁵N 示踪与根系表型、NUE 指标计算，或询问该领域主流软件（PLINK、TASSEL、GAPIT、rMVP、GEMMA、mrMLM、QTL IciMapping、R/qtl、DESeq2、WGCNA 等）的官方文档、方法学文献与高水平期刊 Protocol（Bio-protocol、STAR Protocols、Nature Protocols、Current Protocols）时使用。触发词包括"水稻氮素利用效率""NUE 工作流""rice NUE GWAS""氮效率 QTL""¹⁵N 示踪 Protocol""低氮转录组 WGCNA"。This skill should be used when a user designs or executes a rice nitrogen-use-efficiency analysis workflow, or asks for the domain's software documentation, methodological papers, and published protocols.
+agent_created: true</p>
+<hr />
+<h1 id="nue">水稻氮素利用效率（NUE）数据分析工作流</h1>
+<h2 id="overview">Overview</h2>
+<p>水稻 NUE 是典型的复杂数量性状，涉及氮吸收、同化、转运与再运转，以及根系构型、分蘖、产量等多个表型层次。本 skill 把一个完整 NUE 分析拆解为五个可拼装环节，并给出每个环节经过核实的软件、官方文档、方法学文献与 Protocol。目标是把"问什么软件/什么文献/怎么串起来"变成可复用的确定答案，而不是每次重新检索和猜测。</p>
+<h2 id="_1">关键事实（务必先向用户说明）</h2>
+<ul>
+<li>与 16S 扩增子领域不同，<strong>目前公开文献中没有一篇以"水稻 NUE 数据分析工作流"为题、专门发表在 Nature Protocols / Current Protocols / STAR Protocols 的 Protocol</strong>。可核实的高水平 Protocol 主要是水稻氮素生理与 ¹⁵N 示踪的实验方法（Bio-protocol、STAR Protocols），以及可作为工作流模块的通用生信工具方法学论文。不要虚构此类专文。</li>
+<li>所有文献在 <code>references/</code> 中给出 DOI / PMID / 卷期，便于核验。回答用户时优先引用这些已核实条目，不确定的条目明确标注"未核实"。</li>
+</ul>
+<h2 id="_2">工作流五环节决策树</h2>
+<p>按用户手上的<strong>数据类型</strong>选择入口，再向下游推进：</p>
+<ol>
+<li><strong>只有田间/盆栽表型数据</strong> → 环节 A（NUE 指标计算）→ 环节 B（基因型 QC，若有基因型）→ 环节 C（定位）</li>
+<li><strong>有自然群体基因型 + 表型</strong> → 环节 B → 环节 C（GWAS：TASSEL/GAPIT/rMVP/GEMMA/mrMLM）</li>
+<li><strong>有双亲群体（RIL/CSSL/NAM）</strong> → 环节 C（QTL IciMapping / R/qtl）</li>
+<li><strong>有 RNA-seq / 代谢组</strong> → 环节 D（DESeq2/edgeR → WGCNA → Cytoscape）</li>
+<li><strong>要做功能验证</strong> → 环节 E（¹⁵N 示踪 / 根系表型 / 非损伤离子流）</li>
+<li><strong>用户要文献清单或 Protocol 汇总</strong> → 直接查 <code>references/protocols-and-literature.md</code> 与 <code>references/software-and-tools.md</code></li>
+</ol>
+<p>环节之间不是必须全做：按用户实际数据裁剪，并在回答中说明每一步的输入输出。</p>
+<h2 id="a-nue">环节 A — 表型与 NUE 指标计算</h2>
+<p>先明确 NUE 口径（这是所有下游分析的分母分子基础），常用：AE（农学效率）、PE（生理效率）、RE（回收效率）、PFP（偏生产力）、NUEg（籽粒产量/植株总氮）、NUEb（干物质/总氮）、NPE（氮生理效率）。</p>
+<ul>
+<li>计算脚本：<code>scripts/nue_metrics.py</code>，输入表型 CSV，输出各 NUE 指标；运行 <code>python scripts/nue_metrics.py --help</code> 查看用法。</li>
+<li>多环境/多年数据用 BLUP（R 包 <code>lme4</code>/<code>nlme</code>/<code>asreml</code>）校正，再进入定位。</li>
+<li>口径差异的方法学必读与 R 建模工具见 <code>references/workflow-details.md</code>。</li>
+</ul>
+<h2 id="b-qc">环节 B — 基因型 QC 与群体结构</h2>
+<ul>
+<li>PLINK 1.9：MAF、缺失率、杂合率过滤；PCA、kinship、LD 剪枝、格式转换。</li>
+<li>水稻变异资源：SNP-Seek（3K RGP）、Rice Genome Annotation Project（MSU/RGAP）、RAP-DB。</li>
+<li>官方网址与引用格式见 <code>references/software-and-tools.md</code>。</li>
+</ul>
+<h2 id="c">环节 C — 遗传定位</h2>
+<ul>
+<li>自然群体 GWAS：TASSEL 5（MLM Q+K）、GAPIT 3/4（CMLM/MLM/GS）、rMVP（GLM/MLM/FarmCPU）、GEMMA/EMMAX、mrMLM（多位点）。</li>
+<li>双亲群体：QTL IciMapping 5.0（BIP/MET/CSL/NAM）、R/qtl。</li>
+<li>极端混池：BSA-seq + ΔSNP-index + InDel 验证。</li>
+<li>候选基因：按 LD 衰减定区间，SnpEff 注释，单倍型 + ANOVA/Tukey 检验。</li>
+<li>工具选择对照表、命令线索与水稻 NUE 定位实例文献见 <code>references/workflow-details.md</code> 和 <code>references/protocols-and-literature.md</code>。</li>
+</ul>
+<h2 id="d">环节 D — 多组学网络</h2>
+<ul>
+<li>转录组标准链：fastp → HISAT2 / STAR → featureCounts → DESeq2 / edgeR → clusterProfiler(GO/KEGG) → WGCNA → Cytoscape。</li>
+<li>低氮/氮响应研究常加：MEME/FIMO 查 TF motif、mGWAS、WGCNA 模块与 NUE 表型关联。</li>
+<li>水稻低氮根系实例（IJMS 2023;24:5290）与田间 NUE 调控网络实例（Front Plant Sci 2022;13:1006044）见 <code>references/protocols-and-literature.md</code>。</li>
+</ul>
+<h2 id="e-protocol">环节 E — 功能验证 Protocol</h2>
+<p>优先给出经核实的实验 Protocol（含 DOI 与关键计算公式）：</p>
+<ul>
+<li>Liu Y, Hu B, Chu C. ¹⁵N-nitrate Uptake Activity and Root-to-shoot Transport Assay in Rice. <strong>Bio-protocol</strong> 2016;6(16):e1897. DOI: 10.21769/BioProtoc.1897</li>
+<li>Tang Z, Xu G. Determination of Nitrate Uptake and Accumulation Using 15N in Rice Seedlings. <strong>Bio-protocol</strong> 2013;3(16):e875. DOI: 10.21769/BioProtoc.875</li>
+<li>Li J, Zhang H, Gao J. Protocol for detecting nutrient uptake and photosynthate partitioning in rice seedling using a non-invasive system. <strong>STAR Protocols</strong> 2025;6(2):103707. PMID 40173038</li>
+<li>根系构型、X-ray CT、RootPainter 等表型 Protocol 见 <code>references/protocols-and-literature.md</code>。</li>
+</ul>
+<h2 id="_3">使用原则</h2>
+<ul>
+<li>回答文献/Protocol 问题时，从 <code>references/</code> 精确取用，附带 DOI/PMID，不凭记忆生成条目。</li>
+<li>回答"怎么分析"问题时，先问清数据类型（表型 / 群体基因型 / 组学 / 验证），再给裁剪后的流程，不堆砌全套环节。</li>
+<li>建议用户对 NUE 指标写出明确定义与氮处理水平，并记录软件版本与随机种子以保证可复现。</li>
+<li>需要具体数值计算时，优先使用 <code>scripts/nue_metrics.py</code>，避免手工算错。</li>
+</ul>
+<h2 id="resources">Resources</h2>
+<h3 id="references">references/</h3>
+<ul>
+<li><code>workflow-details.md</code>：五环节详细流程、NUE 指标定义与公式、R/命令行线索、口径方法学。</li>
+<li><code>software-and-tools.md</code>：软件清单、官方文档 URL、方法学引用格式、水稻数据库。</li>
+<li><code>protocols-and-literature.md</code>：可核实的 Protocol 与核心文献（含 DOI/PMID/卷期）及核查结论。</li>
+</ul>
+<h3 id="scripts">scripts/</h3>
+<ul>
+<li><code>nue_metrics.py</code>：由表型数据计算 AE/PE/RE/PFP/NUEg/NUEb/NPE 等指标，支持 CSV 输入输出。</li>
+</ul></article></section>
+<section class="doc" id="doc-2"><div class="doc-label">skill/references/workflow-details.md</div><article class="markdown-body"><h1 id="nue">水稻 NUE 分析：五环节详细流程</h1>
+<p>本文件给出每个环节的操作细节、NUE 指标定义与公式、常用命令线索。文献与 Protocol 的完整清单见 <code>protocols-and-literature.md</code>，软件官方文档见 <code>software-and-tools.md</code>。</p>
+<h2 id="a-nue">环节 A：表型与 NUE 指标计算</h2>
+<h3 id="nue_1">常用 NUE 指标定义</h3>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>含义</th>
+<th>常用公式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AE（农学效率）</td>
+<td>单位施氮增产量</td>
+<td>(Y_N − Y_0) / F</td>
+</tr>
+<tr>
+<td>PE（生理效率）</td>
+<td>单位氮吸收增量产出的产量</td>
+<td>(Y_N − Y_0) / (N_N − N_0)</td>
+</tr>
+<tr>
+<td>RE（回收效率）</td>
+<td>肥料氮被吸收的比例</td>
+<td>(N_N − N_0) / F</td>
+</tr>
+<tr>
+<td>PFP（偏生产力）</td>
+<td>单位施氮量的产量</td>
+<td>Y_N / F</td>
+</tr>
+<tr>
+<td>NUEg</td>
+<td>籽粒产量 / 植株总氮</td>
+<td>YR / TN</td>
+</tr>
+<tr>
+<td>NUEb</td>
+<td>干物质 / 植株总氮</td>
+<td>TD / TN</td>
+</tr>
+<tr>
+<td>NPE</td>
+<td>氮生理效率</td>
+<td>Δ(YR−Y0) / Δ(TN−TN0)</td>
+</tr>
+</tbody>
+</table>
+<p>其中 Y_N 为施氮产量、Y_0 为不施氮产量、F 为施氮量、N_N/N_0 为对应植株总氮、TN 为植株总氮、TD 为总干物质。</p>
+<p>注意：NUE 量化方式不同会得到显著不同的估计值。必读方法学文献：
+Coggins S, McDonald AJ, Silva JV, et al. Data-driven strategies to improve nitrogen use efficiency of rice farming in South Asia. <strong>Nature Sustainability</strong> 2025;8:22–33. DOI: 10.1038/s41893-024-01496-3
+Coggins 等另有一文专门比较 NUEdiff / NUE15N / NUEbala 三种口径：<strong>Nature Sustainability</strong> 2021. DOI: 10.1038/s43016-021-00263-3</p>
+<h3 id="_1">操作步骤</h3>
+<ol>
+<li>统一材料 ID，表型数据用长格式（long-format），记录基因型、氮水平、地点、年份、重复。</li>
+<li>用 <code>scripts/nue_metrics.py</code> 计算各指标；检查异常值、正态性。</li>
+<li>多环境/多年数据做 BLUP：R <code>lme4::lmer</code> 或 <code>asreml</code>，模型含 genotype + N + genotype×N + environment。</li>
+<li>表型协议参考：Chen A, et al. Plant Physiological Data and Nitrogen Utilization（Bio-protocol，SPAD、烘干、消解与 NUEg/NUEb/NPE 计算）；Sharma N, et al. <strong>Front Plant Sci</strong> 2018;9:1452（PMID 30327662）；Madan B, Raghuram N. <strong>Plants</strong> 2024;13(18):2567（PMID 39339542）。</li>
+</ol>
+<h2 id="b-qc">环节 B：基因型 QC 与群体结构</h2>
+<h3 id="plink-19">PLINK 1.9 典型流程</h3>
+<pre><code class="language-bash"># 过滤：MAF 0.05、个体缺失率 0.1、SNP 缺失率 0.1
+plink --bfile input --maf 0.05 --geno 0.1 --mind 0.1 --make-bed --out qc
+# PCA
+plink --bfile qc --pca 10 --out pca
+# LD 剪枝（用于 kinship / structure）
+plink --bfile qc --indep-pairwise 50 5 0.2 --out ld
+plink --bfile qc --extract ld.prune.in --make-bed --out pruned
+# kinship / IBS
+plink --bfile qc --make-rel square --out kinship
+</code></pre>
+<ul>
+<li>保留 Chr01–Chr12，剔除未挂载 scaffold。</li>
+<li>水稻变异资源：SNP-Seek（3K RGP，snp-seek.irri.org）；Rice Genome Annotation Project（rice.uga.edu）。</li>
+</ul>
+<h2 id="c">环节 C：遗传定位</h2>
+<h3 id="_2">按群体类型选工具</h3>
+<table>
+<thead>
+<tr>
+<th>群体类型</th>
+<th>首选工具</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自然群体 / 多样性面板</td>
+<td>TASSEL 5、GAPIT 3/4、rMVP</td>
+<td>MLM(Q+K)、CMLM、FarmCPU；控制群体结构与亲缘</td>
+</tr>
+<tr>
+<td>大样本自然群体</td>
+<td>GEMMA / EMMAX</td>
+<td>混合模型，P3D 加速</td>
+</tr>
+<tr>
+<td>多位点 / QTN×环境</td>
+<td>mrMLM、3VmrMLM、Fast3VmrMLM</td>
+<td>多位点 GWAS，阈值较宽松</td>
+</tr>
+<tr>
+<td>双亲 RIL / F2</td>
+<td>QTL IciMapping 5.0、R/qtl</td>
+<td>区间作图、QTL×E、上位性</td>
+</tr>
+<tr>
+<td>CSSL / NAM</td>
+<td>QTL IciMapping（CSL/NAM 模块）</td>
+<td>染色体片段代换系定位</td>
+</tr>
+<tr>
+<td>极端表型混池</td>
+<td>BSA-seq + ΔSNP-index</td>
+<td>快速定位，配合 InDel 验证</td>
+</tr>
+</tbody>
+</table>
+<h3 id="gwas">GWAS 实例命令线索</h3>
+<p>TASSEL 5 MLM（Q+K）：用 PCA 前 5 个主成分作 Q 矩阵，Centered-IBS 算 kinship，optimum compression + P3D；按年份、氮水平及 BLUP 做多组关联，R <code>qvalue</code> 控制 FDR。
+rMVP：GLM/MLM/FarmCPU，显著阈值如 −lgP=5，候选区间为显著 SNP 上下游各 200 kb（或按 LD 衰减距离）。
+候选基因：从 Rice Genome Annotation Project 取区间内基因 → SNP-Seek 取 SNP → SnpEff 注释 → PLINK 单倍型 → ANOVA + Tukey HSD 检验。</p>
+<h3 id="nue_2">水稻 NUE 定位实例（可作模板）</h3>
+<ul>
+<li>籼稻 RIL QTL：Liu X, et al. <strong>Front Plant Sci</strong> 2022;13:992225. PMID 36212385（261 RIL、2345 bin marker、双氮水平、7 性状）。</li>
+<li>NAC42–NPF6.1 GWAS：Tang Y, et al. <strong>Nat Commun</strong> 2019;10. DOI 10.1038/s41467-019-13187-1（TASSEL pipeline + PopLDdecay + 邻接树）。</li>
+<li>BSA-seq 定位 qNUE6：Yang X, et al. <strong>Front Plant Sci</strong> 2017;8:1634. PMID 28983307（ΔSNP-index + InDel 缩小到 266.5 kb）。</li>
+<li>旱稻 NUE GWAS：Zhao et al. <strong>Rice Science</strong> 2021;28(4):379（TASSEL 5.2.31 MLM + BLUP，九组关联）。</li>
+<li>苗期低氮/盐胁迫 GWAS：PMC10415682（mrMLM R 包，−log10P≥3，PLINK 1.9 单倍型）。</li>
+</ul>
+<h2 id="d">环节 D：多组学网络</h2>
+<h3 id="_3">转录组标准链</h3>
+<pre><code class="language-bash">fastp -i R1.fq -I R2.fq -o clean_R1.fq -O clean_R2.fq
+hisat2 -x rice_genome -1 clean_R1.fq -2 clean_R2.fq -S aligned.sam
+featureCounts -a rice.gtf -o counts.txt aligned.sam
+# R: DESeq2/edgeR 差异分析 → clusterProfiler GO/KEGG → WGCNA → Cytoscape
+</code></pre>
+<ul>
+<li>水稻基因组与注释：Rice Genome Annotation Project（MSU7）；RAP-DB。MSU7 与 RAP-DB 基因 ID 需转换（见 Front Plant Sci 2022;13:1006044 的做法）。</li>
+<li>WGCNA：用 <code>pickSoftThreshold</code> 选 power，<code>blockwiseModules</code> 构建无尺度网络，模块与 NUE 表型（如 IPO 指数）关联，取高 GS/MM 基因。</li>
+<li>调控网络：GENIE3 推 TF–target，ConnecTF-Rice（rice.connectf.org）做 AUPR 与网络剪枝。</li>
+<li>根际微生物组与 NRT1.1B：Zhang et al. <strong>Nature Biotechnology</strong> 2019;37:676–684. DOI 10.1038/s41587-019-0104-4——16S ASV（QIIME 2/DADA2）+ phyloseq/vegan。</li>
+</ul>
+<h2 id="e-protocol">环节 E：功能验证 Protocol</h2>
+<h3 id="15n-bio-protocol-e1897">¹⁵N 示踪关键公式（Bio-protocol e1897）</h3>
+<p>根-冠运输活性 = SN / RN（地上部 ¹⁵N 含量 / 根系 ¹⁵N 含量）
+¹⁵N-硝酸盐吸收活性 = (SN + RN) / (DWR × 3 h)（DWR 为根干重）
+材料和步骤细节见 <code>protocols-and-literature.md</code> 的 Protocol 清单。</p>
+<h3 id="_4">根系表型</h3>
+<ul>
+<li>水培 + 图像（SmartRoot/ImageJ）：适用于苗期 RSA，见 Sci Rep 2026（s41598-026-50828-0）。</li>
+<li>DIRT / 水浴图像 + 手工补充（shovelomics）：De Bauw P, et al. bioRxiv 2020, DOI 10.1101/2020.05.13.088369。</li>
+<li>X-ray CT 3D（RSAvis3D）：Teramoto S, et al. <strong>Plant Methods</strong> 2020, PMC7216661。</li>
+<li>深度学习分割：RootPainter（Smith AG, et al. <strong>New Phytologist</strong> 2022;236:774–791, DOI 10.1111/nph.18387）+ RhizoVision Explorer。</li>
+</ul>
+<h2 id="_5">可复现性检查表</h2>
+<ul>
+<li>记录 NUE 指标的明确定义与氮处理水平（低氮/高氮具体浓度）。</li>
+<li>记录软件名 + 版本、随机种子、关键参数。</li>
+<li>区分原始数据与派生数据，保存处理脚本。</li>
+<li>GWAS 报告显著阈值、FDR 方法、有效 SNP 数、LD 衰减距离。</li>
+</ul></article></section>
+<section class="doc" id="doc-3"><div class="doc-label">skill/references/software-and-tools.md</div><article class="markdown-body"><h1 id="_1">软件、官方文档与水稻数据库</h1>
+<p>本文件列出水稻 NUE 工作流各环节的主流软件、官方文档 URL 与方法学引用格式。回答用户时据此给出可点击的官方链接与规范引用。</p>
+<h2 id="_2">数据与表型统计</h2>
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>用途</th>
+<th>官方 / 文档</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R / RStudio</td>
+<td>NUE 指标、BLUP、统计建模</td>
+<td>cran.r-project.org；posit.co</td>
+</tr>
+<tr>
+<td><code>npreg</code></td>
+<td>平滑样条（施氮量–产量/NUE 响应）</td>
+<td>CRAN</td>
+</tr>
+<tr>
+<td><code>ranger</code> + <code>caret</code></td>
+<td>随机森林建模</td>
+<td>CRAN</td>
+</tr>
+<tr>
+<td><code>lme4</code> / <code>nlme</code> / <code>asreml</code></td>
+<td>多环境 BLUP / 混合模型</td>
+<td>CRAN / VSN International</td>
+</tr>
+</tbody>
+</table>
+<h2 id="qc">基因型 QC 与群体结构</h2>
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>用途</th>
+<th>官方文档</th>
+<th>方法学引用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PLINK 1.9</td>
+<td>SNP 过滤、PCA、kinship、LD 剪枝、格式转换</td>
+<td>zzz.nyspi.org/plink（Purcell Lab，含 PDF 文档）</td>
+<td>Purcell S, et al. <strong>Am J Hum Genet</strong> 2007</td>
+</tr>
+<tr>
+<td>SNP-Seek</td>
+<td>3K Rice Genomes Project 变异查询</td>
+<td>snp-seek.irri.org</td>
+<td>Mansueto L, et al. <strong>NAR</strong> 2017</td>
+</tr>
+<tr>
+<td>Rice Genome Annotation Project (MSU/RGAP)</td>
+<td>水稻基因组与基因注释</td>
+<td>rice.uga.edu</td>
+<td>Kawahara Y, et al. <strong>Plant J</strong> 2013</td>
+</tr>
+<tr>
+<td>RAP-DB</td>
+<td>水稻基因组注释（另一套 ID）</td>
+<td>rapdb.dna.affrc.go.jp</td>
+<td>—</td>
+</tr>
+<tr>
+<td>SnpEff</td>
+<td>变异注释</td>
+<td>pcingola.github.io/SnpEff</td>
+<td>Cingolani P, et al. <strong>Fly</strong> 2012</td>
+</tr>
+</tbody>
+</table>
+<h2 id="gwas">GWAS 与定位</h2>
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>用途</th>
+<th>官方 / 文档</th>
+<th>方法学引用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TASSEL 5</td>
+<td>MLM（Q+K）、LD、单倍型</td>
+<td>tassel.bitbucket.io</td>
+<td>Bradbury PJ, et al. <strong>Bioinformatics</strong> 2007;23:2633–2635</td>
+</tr>
+<tr>
+<td>GAPIT 3/4</td>
+<td>CMLM/MLM、GS</td>
+<td>github.com/jiabowang/GAPIT</td>
+<td>Lipka AE, et al. <strong>Bioinformatics</strong> 2012;28:2397–2399（GAPIT）；Wang J, Zhang Z. <strong>GPB</strong> 2021（v3）；Mol Biol Evol 2026（v4, msag107）</td>
+</tr>
+<tr>
+<td>rMVP</td>
+<td>GLM/MLM/FarmCPU，省内存、可视化</td>
+<td>github.com/xiaolei-lab-rNPC/rMVP</td>
+<td>Yin L, et al. <strong>GPB</strong> 2021</td>
+</tr>
+<tr>
+<td>GEMMA</td>
+<td>混合模型 GWAS</td>
+<td>github.com/genetics-statistics/GEMMA</td>
+<td>Zhou X, Stephens M. <strong>Nat Genet</strong> 2012;44:356–362</td>
+</tr>
+<tr>
+<td>EMMAX</td>
+<td>大样本混合模型</td>
+<td>genetics.stat.uiuc.edu/~hzhou/emmax</td>
+<td>Kang HM, et al. <strong>Nat Genet</strong> 2010;42:348–354</td>
+</tr>
+<tr>
+<td>mrMLM / 3VmrMLM</td>
+<td>多位点 GWAS、QTN×E、上位性</td>
+<td>hriz农作物多位点GWAS 包（CRAN/GitHub）</td>
+<td>Wen YJ, et al. <strong>Brief Bioinform</strong> 2018;19:700–712, DOI 10.1093/bib/bbw145</td>
+</tr>
+<tr>
+<td>BLINK / FarmCPU</td>
+<td>高效多位点模型</td>
+<td>GAPIT 内置</td>
+<td>Huang M, et al. <strong>GigaScience</strong> 2019；Liu X, et al. <strong>PLoS Genet</strong> 2016;12:e1005767</td>
+</tr>
+<tr>
+<td>QTL IciMapping 5.0</td>
+<td>双亲群体 QTL、QTL×E、CSL/NAM</td>
+<td>中国农科院作科所 ics.caas.cn（免费，含 12 模块）</td>
+<td>Meng L, et al. <strong>Mol Breed</strong> 2015</td>
+</tr>
+<tr>
+<td>R/qtl</td>
+<td>实验群体 QTL 作图</td>
+<td>rqtl.org（当前 v1.74）</td>
+<td>Broman KW, Wu H, et al. <strong>Bioinformatics</strong> 2003</td>
+</tr>
+<tr>
+<td>PopLDdecay</td>
+<td>LD 衰减计算</td>
+<td>github.com/BGI-shenzhen/PopLDdecay</td>
+<td>Zhang C, et al. <strong>Bioinformatics</strong> 2019</td>
+</tr>
+<tr>
+<td>PLINK 单倍型</td>
+<td>单倍型分析、关联</td>
+<td>zzz.nyspi.org/plink</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_3">转录组与网络</h2>
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>用途</th>
+<th>官方 / 文档</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fastp</td>
+<td>测序数据质控过滤</td>
+<td>github.com/OpenGene/fastp</td>
+</tr>
+<tr>
+<td>HISAT2</td>
+<td>剪接比对</td>
+<td>ccbb.eng.utoronto.ca/hisat2</td>
+</tr>
+<tr>
+<td>STAR</td>
+<td>剪接比对</td>
+<td>github.com/alexdobin/STAR</td>
+</tr>
+<tr>
+<td>featureCounts</td>
+<td>reads 计数</td>
+<td>bioinf.wehi.edu.au/featureCounts</td>
+</tr>
+<tr>
+<td>DESeq2</td>
+<td>差异表达（Bioconductor）</td>
+<td>bioconductor.org/packages/DESeq2</td>
+</tr>
+<tr>
+<td>edgeR</td>
+<td>差异表达（Bioconductor）</td>
+<td>bioconductor.org/packages/edgeR</td>
+</tr>
+<tr>
+<td>clusterProfiler</td>
+<td>GO/KEGG 富集</td>
+<td>bioconductor.org/packages/clusterProfiler</td>
+</tr>
+<tr>
+<td>WGCNA</td>
+<td>加权共表达网络</td>
+<td>horvathlab.github.io/WGCNA（R 包）</td>
+</tr>
+<tr>
+<td>Cytoscape</td>
+<td>网络可视化</td>
+<td>cytoscape.org</td>
+</tr>
+<tr>
+<td>MEME Suite / FIMO</td>
+<td>TF motif 分析</td>
+<td>meme-suite.org</td>
+</tr>
+<tr>
+<td>GENIE3</td>
+<td>调控网络推断</td>
+<td>CRAN GENIE3</td>
+</tr>
+<tr>
+<td>ConnecTF-Rice</td>
+<td>TF-target 验证与网络剪枝</td>
+<td>rice.connectf.org</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_4">根系表型与功能验证</h2>
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>用途</th>
+<th>官方 / 文档</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WinRHIZO / LA-S</td>
+<td>扫描根系形态</td>
+<td>商业软件（Regent Instruments）</td>
+</tr>
+<tr>
+<td>SmartRoot</td>
+<td>ImageJ 根系分析插件</td>
+<td>smartroot.uliege.be</td>
+</tr>
+<tr>
+<td>DIRT</td>
+<td>数字根系图像分析</td>
+<td>github.com/BadriRootLab/DIRT</td>
+</tr>
+<tr>
+<td>RootPainter</td>
+<td>深度学习根系分割</td>
+<td>github.com/AbeSmith/RootPainter</td>
+</tr>
+<tr>
+<td>RhizoVision Explorer</td>
+<td>根系图像表型</td>
+<td>rootphenomics.iastate.edu/rhizovision-explorer</td>
+</tr>
+<tr>
+<td>RSAvis3D</td>
+<td>X-ray CT 3D 根系可视化</td>
+<td>Teramoto et al. 2020（见文献）</td>
+</tr>
+<tr>
+<td>同位素比质谱</td>
+<td>¹⁵N 含量测定</td>
+<td>Thermo MAT253 / Delta Plus XP 等</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_5">综合工具包</h2>
+<p>Rice-skills（github.com/shuke-bio/Rice-skills；Zenodo DOI 10.5281/zenodo.23599769）——开源水稻多组学与育种分析技能库，18 模块，覆盖转录组、代谢组、GWAS/TWAS/MR、泛基因组、单细胞、QTL/BSA、表型组等，含 CNS 级绘图。注意：其 demo 数据为程序生成的流程验证数据，不可用于生物学结论。</p></article></section>
+<section class="doc" id="doc-4"><div class="doc-label">skill/references/protocols-and-literature.md</div><article class="markdown-body"><h1 id="protocol">可核实的 Protocol 与核心文献</h1>
+<p>本文件集中管理经过检索核实的 Protocol 与文献条目（含 DOI / PMID / 卷期）。回答用户文献类问题时优先从此取用；不要虚构条目。文末附"核查结论"，说明哪些期刊没有对应专文。</p>
+<h2 id="protocol_1">一、高水平期刊 Protocol（实验方法）</h2>
+<h3 id="15n-nue">¹⁵N 示踪 / 氮吸收（最直接对应 NUE）</h3>
+<ol>
+<li>Liu Y, Hu B, Chu C. <strong>¹⁵N-nitrate Uptake Activity and Root-to-shoot Transport Assay in Rice</strong>. <em>Bio-protocol</em> 2016;6(16):e1897. DOI: 10.21769/BioProtoc.1897
+   - 关键公式：根-冠运输活性 = SN/RN；¹⁵N-硝酸盐吸收活性 = (SN+RN)/(DWR×3 h)。改良木村 B 营养液、5 mM ¹⁵N-KNO₃、吸收 3 h。</li>
+<li>Tang Z, Xu G. <strong>Determination of Nitrate Uptake and Accumulation Using ¹⁵N in Rice Seedlings</strong>. <em>Bio-protocol</em> 2013;3(16):e875. DOI: 10.21769/BioProtoc.875
+   - 配套原始研究：Tang Z, Fan X, Li Q, et al. Knockdown of a rice stelar nitrate transporter alters long-distance translocation but not root influx. <em>Plant Physiol</em> 2012;160(4):2052–2063.</li>
+<li>Li J, Zhang H, Gao J. <strong>Protocol for detecting nutrient uptake and photosynthate partitioning in rice seedling using a non-invasive system</strong>. <em>STAR Protocols</em> 2025;6(2):103707. PMID: 40173038; DOI: 10.1016/j.xpro.2025.103707
+   - 非损伤系统同步测量养分吸收与光合产物分配。</li>
+</ol>
+<h3 id="_1">表型指标与根系</h3>
+<ol start="4">
+<li>Chen A, Arafat U, Ud Din A, et al. <strong>Plant Physiological Data and Nitrogen Utilization</strong>（Bio-protocol exchange 方法条目）——SPAD、烘干、消解与 NUEg/NUEb/NPE 计算：NUEg=YR/TN，NUEb=TD/TN，NPE=Δ(YR−Y0)/Δ(TN−TN0)。</li>
+<li>De Bauw P, Ramarolahy JA, Senthilkumar K, et al. <strong>Phenotyping Root Architecture of Soil-Grown Rice: A Robust Protocol Combining Manual Practices with Image-based Analyses</strong>. <em>bioRxiv</em> 2020. DOI: 10.1101/2020.05.13.088369
+   - 提出水浴成像（DIRT）+ 手工补测侧根密度、二级分枝、节根粗度的整合方案。</li>
+<li>Teramoto S, Takayasu S, Kitomi Y, et al. <strong>High-throughput three-dimensional visualization of root system architecture of rice using X-ray computed tomography</strong>. <em>Plant Methods</em> 2020;16:43. PMCID: PMC7216661
+   - 方法命名 RSAvis3D，CT 扫描+重建约 10 min，图像处理 2 min，可做 4D RSA。</li>
+<li>Smith AG, Han E, Petersen J, et al. <strong>RootPainter: deep learning segmentation of biological images with corrective annotation</strong>. <em>New Phytologist</em> 2022;236(2):774–791. DOI: 10.1111/nph.18387</li>
+</ol>
+<h2 id="_2">二、定义工作流的核心研究文献</h2>
+<h3 id="_3">定位与遗传解析</h3>
+<ul>
+<li>Liu X, Jiang H, Yang J, et al. <strong>Comprehensive QTL analyses of nitrogen use efficiency in indica rice</strong>. <em>Front Plant Sci</em> 2022;13:992225. PMID: 36212385; PMCID: PMC9539535; DOI: 10.3389/fpls.2022.992225</li>
+<li>Yang X, Xia X, Zhang Z, et al. <strong>QTL Mapping by Whole Genome Re-sequencing and Analysis of Candidate Genes for Nitrogen Use Efficiency in Rice</strong>. <em>Front Plant Sci</em> 2017;8:1634. PMID: 28983307; PMCID: PMC5613164</li>
+<li>Tang Y, et al. <strong>Genome-wide associated study identifies NAC42-activated nitrate transporter conferring high nitrogen use efficiency in rice</strong>. <em>Nat Commun</em> 2019;10. DOI: 10.1038/s41467-019-13187-1</li>
+<li>Zhao et al. <strong>Genome-wide association study of nitrogen use efficiency and agronomic traits in upland rice</strong>. <em>Rice Science</em> 2021;28(4):379（TASSEL 5.2.31 MLM + BLUP）</li>
+<li><strong>Identification of QTL controlling NUE-related traits in rice at seedling stage under salt condition by GWAS</strong>. PMCID: PMC10415682（mrMLM，−log10P≥3）</li>
+<li><strong>Mapping of Candidate Genes for Nitrogen Uptake and Utilization in Japonica Rice at Seedling Stage</strong>. <em>Genes</em> 2024;15(3):327. PMCID: PMC10970145（GWAS 75 QTL + 单倍型 + RNA-seq）</li>
+</ul>
+<h3 id="_4">组学网络</h3>
+<ul>
+<li>Xin W, et al. <strong>Integrative analysis of rice nitrogen response</strong>. <em>Int J Mol Sci</em> 2019;20(9):2349. PMID: 31083591; DOI: 10.3390/ijms20092349（TopHat2/Cufflinks/edgeR/GOseq/KOBAS/MEME/Cytoscape）</li>
+<li>Wang W, Xin W, Chen N, et al. <strong>Transcriptome and Co-Expression Network Analysis Reveals the Molecular Mechanism of Rice Root Systems in Response to Low-Nitrogen Conditions</strong>. <em>Int J Mol Sci</em> 2023;24(6):5290. DOI: 10.3390/ijms24065290（topGO/clusterProfiler + WGCNA + Cytoscape 3.9.1）</li>
+<li>Shanks et al. <strong>Validation of a high-confidence regulatory network for gene-to-NUE phenotype in field-grown rice</strong>. <em>Front Plant Sci</em> 2022;13:1006044. DOI: 10.3389/fpls.2022.1006044（WGCNA + GENIE3 + ConnecTF-Rice，MSU7/RAP-DB ID 转换）</li>
+<li>Zhang et al. <strong>NRT1.1B natural variation links root microbiome to nitrogen utilization</strong>. <em>Nature Biotechnology</em> 2019;37(6):676–684. DOI: 10.1038/s41587-019-0104-4</li>
+</ul>
+<h3 id="_5">田间大数据与表型口径</h3>
+<ul>
+<li>Coggins S, McDonald AJ, Silva JV, et al. <strong>Data-driven strategies to improve nitrogen use efficiency of rice farming in South Asia</strong>. <em>Nature Sustainability</em> 2025;8:22–33. DOI: 10.1038/s41893-024-01496-3</li>
+<li>Coggins S, et al. <strong>Different quantification approaches for nitrogen use efficiency lead to divergent estimates with varying advantages</strong>. <em>Nature Sustainability</em> 2021. DOI: 10.1038/s43016-021-00263-3</li>
+<li>Sharma N, Sinha VB, Gupta N, et al. <strong>Phenotyping for Nitrogen Use Efficiency: Rice Genotypes Differ in N-Responsive Germination, Oxygen Consumption, Seed Urease Activities, Root Growth, Crop Duration, and Yield at Low N</strong>. <em>Front Plant Sci</em> 2018;9:1452. PMID: 30327662</li>
+<li>Madan B, Raghuram N. <strong>Phenotypic, Physiological, and Gene Expression Analysis for Nitrogen and Phosphorus Use Efficiencies in Three Popular Genotypes of Rice</strong>. <em>Plants</em> 2024;13(18):2567. PMID: 39339542</li>
+</ul>
+<h3 id="nue">高水平 NUE 机制研究（背景与目标基因）</h3>
+<ul>
+<li>Huang Y, Ji Z, Tao Y, et al. <strong>Improving rice nitrogen-use efficiency by modulating a novel monouniquitination machinery for optimal root plasticity response to nitrogen</strong>. <em>Nature Plants</em> 2023;9(11):1902–1914. PMID: 37798338; DOI: 10.1038/s41477-023-01533-7（RNR10–DNR1–auxin 模块）</li>
+<li>Wu W, Dong X, Chen G, et al. <strong>The elite haplotype OsGATA8-H coordinates nitrogen uptake and productive tiller formation in rice</strong>. <em>Nature Genetics</em> 2024. DOI: 10.1038/s41588-024-01795-7</li>
+<li><strong>The indica nitrate reductase gene OsNR2 allele enhances rice yield potential and nitrogen use efficiency</strong>. <em>Nat Commun</em> 2019. DOI: 10.1038/s41467-019-13110-8</li>
+</ul>
+<h2 id="_6">三、软件方法学文献（引用格式）</h2>
+<ul>
+<li>Bradbury PJ, Zhang Z, Kroon DE, et al. TASSEL: software for association mapping of complex traits in diverse samples. <em>Bioinformatics</em> 2007;23(19):2633–2635.</li>
+<li>Lipka AE, Tian F, Wang Q, et al. GAPIT: genome association and prediction integrated tool. <em>Bioinformatics</em> 2012;28(18):2397–2399. DOI: 10.1093/bioinformatics/bts444</li>
+<li>Zhang Z, Ersoz E, Lai CQ, et al. Mixed linear model approach adapted for genome-wide association studies. <em>Nat Genet</em> 2010;42:355–360. DOI: 10.1038/ng.546</li>
+<li>Liu X, Huang M, Fan B, Buckler ES, Zhang Z. Iterative Usage of Fixed and Random Effect Models for Powerful and Efficient Genome-Wide Association Studies (FarmCPU). <em>PLoS Genet</em> 2016;12(2):e1005767.</li>
+<li>Yin L, Zhang H, Tang Z, et al. rMVP: A Memory-efficient, Visualization-enhanced, and Parallel-accelerated tool for Genome-Wide Association Study. <em>GPB</em> 2021.</li>
+<li>Wen YJ, Zhang H, Ni YL, et al. Methodological implementation of mixed linear models in multi-locus genome-wide association studies. <em>Brief Bioinform</em> 2018;19(4):700–712. DOI: 10.1093/bib/bbw145</li>
+<li>Langfelder P, Horvath S. WGCNA: an R package for weighted correlation network analysis. <em>BMC Bioinformatics</em> 2008;9:559.</li>
+</ul>
+<h2 id="_7">四、核查结论（重要）</h2>
+<ul>
+<li><strong>Nature Protocols</strong>：本次检索未找到题名/摘要明确聚焦水稻 NUE 或氮吸收数据分析的 Protocol。</li>
+<li><strong>Current Protocols</strong>：未检索到直接以水稻 NUE 数据分析为主题的 Protocol。</li>
+<li><strong>Springer Protocols</strong>：仅见章节 "Systems approaches to improve nitrogen management in rice"（doi 10.1007/978-94-017-0754-1_21），属 ORYZA/SARP 模型与系统方法章节，非 step-by-step Protocol。</li>
+<li>真正可直接核实、对应水稻 NUE 的 Protocol 主要是 Bio-protocol 的 e1897、e875 与 STAR Protocols 的 103707。回答用户时据此如实说明，避免声称存在不存在的专文。</li>
+</ul></article></section>
+<section class="doc" id="doc-5"><div class="doc-label">case-study/reports/01_文献分析报告.md</div><article class="markdown-body"><h1 id="osmads2">文献分析报告：OsMADS2 介导的激素交叉对话提升水稻氮素利用效率</h1>
+<blockquote>
+<p>分析工具：<code>rice-nue-analysis</code> skill（五环节工作流框架）
+分析对象：Qin et al., <em>Sci. Adv.</em> 12(49), eaeh1492 (2026), DOI: 10.1126/sciadv.aeh1492
+分析日期：2026-12-15</p>
+</blockquote>
+<hr />
+<h2 id="0">0. 文献元信息</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>标题</td>
+<td>Enhancing rice nitrogen-use efficiency through OsMADS2-mediated hormonal cross-talk</td>
+</tr>
+<tr>
+<td>期刊</td>
+<td>Science Advances（研究论文），2026-12-02</td>
+</tr>
+<tr>
+<td>第一/通讯作者</td>
+<td>Yaojun Qin 等（共同一作 Qin / Mo / Ji）；通讯 Shan Li（南京农业大学，shanli@njau.edu.cn）</td>
+</tr>
+<tr>
+<td>核心基因</td>
+<td><strong>OsMADS2</strong>（LOC_Os01g66030）， partner <strong>OsMADS16</strong>，抑制因子 <strong>SLR1</strong>（DELLA）</td>
+</tr>
+<tr>
+<td>核心性状</td>
+<td>NO₃⁻ 吸收速率（¹⁵NO₃⁻ influx）、NR 活性、根 IAA、根系构型、产量</td>
+</tr>
+<tr>
+<td>数据声明</td>
+<td>组学数据公开（PRJNA1375655 / PRJNA1376258 / PXD071875）；<strong>"This study does not report original code"</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="1">1. 一句话结论</h2>
+<p>籼稻来源的 <strong>OsMADS2 启动子 3896-bp SV</strong> 使 OsMADS2 高表达 → OsMADS2 与 OsMADS16 形成异源二聚体 → 直接激活硝酸盐转运/同化基因（OsNRT1.1B、OsNPF2.4、OsNIA1/2）与生长素合成基因（OsYUCCA6、OsTAA1）→ 提升 NO₃⁻ 吸收、根系生长与产量；DELLA 蛋白 SLR1 阻断二聚体形成，GA 通过降解 SLR1 解除抑制。将籼稻 OsMADS2^hap.I 导入粳稻可提高 NUE 与产量。</p>
+<h2 id="2">2. 科学问题与逻辑链</h2>
+<p><strong>背景矛盾</strong>：绿色革命半矮秆品种（sd1 突变）依赖高氮投入、NUE 低（&gt;60% 氮流失）；GA 与生长素各自调控氮代谢已被报道，但两条通路如何交叉（cross-talk）协同至今不明。</p>
+<p><strong>本文假说</strong>：存在一个同时整合 GA 信号、生长素合成与氮代谢的核心因子。</p>
+<p><strong>证据链（6 步递进）</strong>：</p>
+<ol>
+<li><strong>定位</strong>：82 份 SSSL 中筛到 LR89（含 IRAT261 的 1 号染色体片段）NO₃⁻ 吸收降低 → 122 BC₁F₂ + 724 BC₂F₂ 精细定位到 RN15–RN16 间 ~10 kb → 3 个候选基因 → 只有 <strong>OsMADS2</strong> 表达受氮调控、且启动子含 3896-bp SV。</li>
+<li><strong>等位与表达</strong>：12 籼 + 12 粳中 SV 只在籼稻存在；瞬时转录激活显示含 SV 的 IRAT261 启动子活性弱、切除 SV 后恢复 → SV 是表达差异的因果变异。</li>
+<li><strong>遗传验证</strong>：过表达 OsMADS2 → ¹⁵NO₃⁻ 吸收↑、NR↑、产量↑；CRISPR 敲除 osmads2 → 相反。OsMADS16 过表达/RNAi 同理；双过表达有加性效应，双抑制更强。</li>
+<li><strong>分子机制</strong>：Y2H/Co-IP/Pull-down/SFLC 证明 OsMADS2–OsMADS16 异源二聚体；转录组 + CUT&amp;Tag 交集 674 个候选靶基因；基序 <strong>C(A/T)₈G</strong>（CArG 变体）；Y1H/EMSA/ChIP-qPCR/原生质体转录激活证明二聚体（而非单体）直接结合并激活靶基因；突变 CArG 位点则结合与激活丧失。</li>
+<li><strong>激素交叉</strong>：SLR1 与 OsMADS2/OsMADS16 互作并破坏二聚体；GA₃ 促进、PAC（GA 合成抑制剂）抑制 NO₃⁻ 吸收/IAA/靶基因表达与 ChIP 富集 → GA 通过降解 SLR1 释放二聚体功能。</li>
+<li><strong>进化与育种</strong>：3024 份 3K 材料中 OsMADS2 单倍型分 3 类，hap.I（含 SV，93.8% 为籼）与 hap.II（无 SV，97.0% 为粳）占 98.1%；hap.I 与低土壤氮地区相关（39 国 Pearson 相关）；把 hap.I 导入粳稻 WYJ7-D → 分蘖、穗粒数、产量提升。</li>
+</ol>
+<h2 id="3-skill">3. 用 skill 五环节框架归类本文方法</h2>
+<blockquote>
+<p>skill 的五环节：A 表型/NUE 指标 → B 基因型 QC → C 遗传定位 → D 多组学网络 → E 功能验证。
+<strong>本文不是典型"数据分析工作流"型论文</strong>（无 GWAS/QTL 软件分析、无 WGCNA），而是"图位克隆 + 分子生物学 + 组学辅助"的机制论文。但五环节框架仍可映射其数据流：</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>skill 环节</th>
+<th>本文对应内容</th>
+<th>本文用的方法/工具</th>
+<th>与 skill 标准工具的关系</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A 表型与 NUE 指标</strong></td>
+<td>¹⁵NO₃⁻ 吸收速率、NR 活性、根 IAA、RSA、小区产量</td>
+<td>¹⁵N 示踪 + 同位素比质谱（IsoPrime 100）；NR 试剂盒；ScanMaker i800plus + RhizoPheno</td>
+<td>与 skill 环节 E 的 ¹⁵N Protocol（Bio-protocol e1897/e875）同源；<strong>注意本文报告的是吸收速率而非 AE/PE/RE 等 NUE 指标</strong>，故 <code>nue_metrics.py</code> 仅作补充，不可生搬</td>
+</tr>
+<tr>
+<td><strong>B 基因型 QC/群体结构</strong></td>
+<td>3024 份 3K 材料的 SNP/Indel/SV；单倍型与系统发育</td>
+<td>Rice SNP-Seek 下载；MAF≥0.01、缺失≤0.2 过滤；RAxML（1000 bootstrap）；iTOL 注释</td>
+<td>数据库与 skill 环节 B 一致（SNP-Seek）；过滤阈值可复用；本文未做 PCA/kinship（因非 GWAS）</td>
+</tr>
+<tr>
+<td><strong>C 遗传定位</strong></td>
+<td>图位克隆 OsMADS2</td>
+<td>SSSL + BC₁F₂/BC₂F₂ + 重组体表型；marker RN15/RN16；~10 kb 区间</td>
+<td>区别于 skill 的 GWAS/QTL 软件（TASSEL/GAPIT/IciMapping）——<strong>这是经典图位克隆，非统计作图</strong>；skill 中 BSA/ΔSNP-index 不适用</td>
+</tr>
+<tr>
+<td><strong>D 多组学网络</strong></td>
+<td>转录组 + CUT&amp;Tag 交集定靶基因</td>
+<td>RNA-seq（DEG: FC&gt;1.5, P&lt;0.05）；CUT&amp;Tag（fastp → Rsubread → MACS2 BAMPE q&lt;0.05 → FRiP → HOMER motif）；Venn 674 基因</td>
+<td>RNA-seq 链与 skill 环节 D 部分重合（fastp/比对/DEG），但<strong>本文用 CUT&amp;Tag 而非 WGCNA 建网</strong>；clusterProfiler/WGCNA 未用</td>
+</tr>
+<tr>
+<td><strong>E 功能验证</strong></td>
+<td>互作、结合、转录激活、激素处理、田间验证</td>
+<td>Y2H、Co-IP、Pull-down、SFLC、Y1H、EMSA、ChIP-qPCR、双荧光素酶、GA₃/PAC 处理、CRISPR/RNAi、两地田间</td>
+<td>与 skill 环节 E 的 ¹⁵N Protocol 同类；本文额外提供完整互作+结合验证组合</td>
+</tr>
+</tbody>
+</table>
+<p><strong>判断</strong>：若按 skill 决策树，本文数据入口是"表型 + 图位克隆群体 + 组学 + 功能验证"，属于多环节串联的<strong>机制解析型</strong>研究，不是纯数据分析。复现时须按"能否拿到材料/数据"分层（见 <code>02_可复现性评估.md</code>）。</p>
+<h2 id="4">4. 关键方法学参数（复现必用）</h2>
+<table>
+<thead>
+<tr>
+<th>环节</th>
+<th>参数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>水培营养液</td>
+<td>1N = 0.625 mM (NH₄)₂SO₄ + 1.25 mM KNO₃；0.6N/0.3N/0.15N 等比递减；pH 5.5 每日调；30℃/22℃，400 μmol·m⁻²·s⁻¹，湿度 60%</td>
+</tr>
+<tr>
+<td>¹⁵N 吸收</td>
+<td>7 天苗移栽培养 14 天 → 0.1 mM CaSO₄ 浸 1 min → 2.5 mM K¹⁵NO₃（98% atom excess）孵育 5 min → 80℃ 烘干 72 h → IRMS。公式见下</td>
+</tr>
+<tr>
+<td>¹⁵N 公式</td>
+<td>uptake = 120·δ·N%·DW·Rstd / [14.007·(1 + Rstd·(1+δ/1000))·(1+Rstd)]；Rstd = 大气 N₂ 的 ¹⁵N/¹⁴N 比</td>
+</tr>
+<tr>
+<td>RNA-seq DEG</td>
+<td>fold change &gt; 1.5 且 P &lt; 0.05（WYJ7-D vs osmads2/OsMADS16-RNAi 双抑制）</td>
+</tr>
+<tr>
+<td>CUT&amp;Tag</td>
+<td>FastQC → fastp（Q≤20、&lt;20 bp 过滤）→ Rsubread 比对 IRGSP-1.0 → Rsamtools 排序索引 → MACS2 BAMPE（q&lt;0.05，HA 空载体为阴性对照）→ FRiP → 靶基因 = 基因体及上下游 5 kb 内 peak（FC&gt;1.5 且 Padj&lt;0.05）→ HOMER motif</td>
+</tr>
+<tr>
+<td>3K 单倍型</td>
+<td>MAF≥0.01、缺失≤0.2；RAxML ML 树 1000 bootstrap；iTOL 可视化</td>
+</tr>
+<tr>
+<td>统计分析</td>
+<td>Student's t 检验；Duncan 多重比较（P&lt;0.05）；数据为 means ± SEM；n=3（生理/分子）或 n=16（产量）生物学重复</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-skill">5. skill 资源对照（可直接引用的已核实条目）</h2>
+<ul>
+<li><strong>¹⁵N 示踪 Protocol</strong>：Liu Y, Hu B, Chu C. <em>Bio-protocol</em> 2016;6(16):e1897. DOI: 10.21769/BioProtoc.1897（含 SN/RN、吸收活性公式）—与方法直接对应，可作为本文 ¹⁵N 实验的标准化替代/对照方案。</li>
+<li>Tang Z, Xu G. <em>Bio-protocol</em> 2013;3(16):e875. DOI: 10.21769/BioProtoc.875</li>
+<li><strong>根系表型</strong>：Teramoto S, et al. RSAvis3D, <em>Plant Methods</em> 2020;16:43（PMC7216661）；RootPainter（Smith et al., <em>New Phytol</em> 2022, DOI 10.1111/nph.18387）—可用于复核本文 RSA 结果。</li>
+<li><strong>数据库</strong>：Rice SNP-Seek（3K RGP）；RGAP / RAP-DB（基因 ID 转换，注意 MSU vs RAP ID）。</li>
+<li><strong>注意</strong>：skill 明确记录——目前<strong>不存在</strong>以"水稻 NUE 数据分析工作流"为题的 Nature Protocols / Current Protocols / STAR Protocols 专文；本文也非此类 Protocol，引用时勿虚构。</li>
+</ul>
+<h2 id="6">6. 批判性分析（可靠性隐忧，供验证项目使用）</h2>
+<ol>
+<li><strong>无原始代码</strong>（作者明说）：组学分析（RNA-seq/CUT&amp;Tag/RAxML/相关分析）只能用公开数据重新实现，参数细粒度（如 MACS2 的 effective genome size、HOMER 参数）需自行设定 → 计算复现存在"参数不确定"风险。</li>
+<li><strong>因果变异 3896-bp SV 的验证</strong>：文中靠启动子截短 + 瞬时激活佐证，但缺少在近等基因系中用精准编辑（如删除 SV）回证的实验（虽有 NIL，但 SV 本身的首尾衔接效应未直接编辑验证）。</li>
+<li><strong>统计口径</strong>：DEG 仅用 P&lt;0.05 未报告 FDR 校正；多性状多重比较用 Duncan 未说明是否跨性状校正 → 假阳性风险需评估。</li>
+<li><strong>样本量</strong>：生理/分子多为 n=3，产量 n=16；田间仅两个地点、未说明多年重复 → 环境稳健性有限。</li>
+<li><strong>定制抗体</strong>（anti-OsMADS2/OsMADS16 自制）与转基因材料需向作者索取 → 他人复现的物料门槛高。</li>
+<li><strong>地理相关分析</strong>：39 国Soil N 与单倍型频率 Pearson 相关属生态层面相关性，不能证明因果；且品种来源地归属可能存在偏差。</li>
+</ol>
+<blockquote>
+<p>以上 6 点逐条对应 <code>verification/可靠性验证方案.md</code> 中的验证设计。</p>
+</blockquote></article></section>
+<section class="doc" id="doc-6"><div class="doc-label">case-study/reports/02_可复现性评估.md</div><article class="markdown-body"><h1 id="_1">可复现性评估报告</h1>
+<blockquote>
+<p>评估对象：Qin et al., <em>Sci. Adv.</em> 12, eaeh1492 (2026)
+评估框架：数据可及性 / 代码可及性 / 材料可及性 / 方法描述充分性 / 统计透明度 五维度</p>
+</blockquote>
+<hr />
+<h2 id="1">1. 总评</h2>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>评级</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数据可及性</td>
+<td>★★★★☆</td>
+<td>组学原始数据全部公开并给出登录号；表型数值仅在图中，无原始数据文件</td>
+</tr>
+<tr>
+<td>代码可及性</td>
+<td>★☆☆☆☆</td>
+<td><strong>作者明确声明 "This study does not report original code"</strong> —— 这是最大短板</td>
+</tr>
+<tr>
+<td>材料可及性</td>
+<td>★★☆☆☆</td>
+<td>关键转基因材料需向通讯作者邮件索取（MTA），非即时可得</td>
+</tr>
+<tr>
+<td>方法描述充分性</td>
+<td>★★★★☆</td>
+<td>方法部分相当详尽（试剂型号、浓度、仪器、公式齐全），但部分分析参数（effective genome size、DEG 软件版本）省略</td>
+</tr>
+<tr>
+<td>统计透明度</td>
+<td>★★★☆☆</td>
+<td>给出重复数与检验方法，但多重检验校正、精确 P 值、效应量缺失</td>
+</tr>
+</tbody>
+</table>
+<p><strong>综合判断</strong>：这是一篇<strong>数据可复现性中上、计算可复现性偏低</strong>的论文。公开组学数据允许"重新分析验证"，但因无原始代码 + 表型原始数据不公开 + 材料受限，"端到端完全复现"对第三方不现实；可行的定位是<strong>"分层复现 + 正交验证"</strong>。</p>
+<h2 id="2">2. 可复现性分层清单</h2>
+<h3 id="1_1">✅ 层 1：可从公开数据直接重做（无需作者材料）</h3>
+<table>
+<thead>
+<tr>
+<th>分析</th>
+<th>数据来源</th>
+<th>可复现程度</th>
+<th>本项目对应脚本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RNA-seq 差异表达（FC&gt;1.5, P&lt;0.05）</td>
+<td>PRJNA1375655</td>
+<td>高（方法写明，但版本/参数需自定）</td>
+<td><code>reproduction/scripts/deg_from_counts.R</code></td>
+</tr>
+<tr>
+<td>CUT&amp;Tag peak calling + motif</td>
+<td>PRJNA1376258</td>
+<td>高（fastp/Rsubread/MACS2/HOMER 全写明）</td>
+<td><code>reproduction/scripts/cuttag_repro.sh</code></td>
+</tr>
+<tr>
+<td>3K 单倍型 + 系统发育</td>
+<td>Rice SNP-Seek（3024 份）</td>
+<td>高（阈值/软件写明）</td>
+<td><code>reproduction/scripts/haplotype_3k.R</code></td>
+</tr>
+<tr>
+<td>单倍型-土壤 N 相关</td>
+<td>Global Soil Data set + HYDE 3.2.1</td>
+<td>中（数据源公开，聚合方法需按文重述）</td>
+<td><code>reproduction/scripts/soilN_corr.R</code></td>
+</tr>
+<tr>
+<td>¹⁵N 吸收速率公式复算</td>
+<td>文内公式 + 表型图</td>
+<td>中（公式明确，但 δ/N%/DW 原始值未给）</td>
+<td><code>reproduction/scripts/n15_uptake.py</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="2_1">⚠️ 层 2：需作者材料或湿实验平台</h3>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>依赖</th>
+<th>门槛</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>转基因株系表型（OE/CRISPR/RNAi/双抑制）</td>
+<td>种子来自 Shan Li</td>
+<td>需 MTA + 进口/生物安全审批 + 温室/田间</td>
+</tr>
+<tr>
+<td>¹⁵N 示踪实测</td>
+<td>K¹⁵NO₃（Sigma 335134）+ IRMS</td>
+<td>同位素示踪资质 + 质谱平台</td>
+</tr>
+<tr>
+<td>互作/结合验证（Y2H/Co-IP/EMSA/ChIP 等）</td>
+<td>自制抗体 + 载体</td>
+<td>分子生物学平台 + 定制抗体</td>
+</tr>
+<tr>
+<td>田间产量（海南陵水/安徽合肥两点）</td>
+<td>多年多点田间</td>
+<td>季节周期长，环境不可控</td>
+</tr>
+</tbody>
+</table>
+<h3 id="3">❌ 层 3：无法复现（信息缺失）</h3>
+<ul>
+<li>精确统计值（各图 P 值、效应量、置信区间）——正文与图注只有"显著"与显著性字母。</li>
+<li>组学分析的精确软件版本与全部参数（MACS2 effective genome size、HOMER motif 长度等）。</li>
+<li>原始表型数据表（¹⁵N、NR、IAA、产量逐株数值）。</li>
+</ul>
+<h2 id="3_1">3. 关键风险点（按影响排序）</h2>
+<ol>
+<li><strong>无代码</strong>：所有计算分析结果需第三方重写 → 参数选择与作者可能不一致 → 结果偏差难以判定是"生物学差异"还是"分析差异"。<strong>缓解</strong>：本项目提供逐环节脚本 + 明确参数记录表（见 <code>reproduction/参数记录.md</code>）。</li>
+<li><strong>表型数据不公开</strong>：无法核对 ¹⁵N 吸收数值 → 只能验证"趋势方向"。<strong>缓解</strong>：用公开组学数据独立验证靶基因调控方向（见验证方案 V3）。</li>
+<li><strong>SV 因果性</strong>：3896-bp SV 的作用靠截短启动子瞬时激活，缺精准编辑回证。<strong>缓解</strong>：设计 CRISPR 删除 SV 的验证实验（见 V5）。</li>
+<li><strong>多重检验</strong>：DEG 未提 FDR；Duncan 跨性状比较。<strong>缓解</strong>：脚本中同时输出 BH-FDR 校正结果（见 <code>deg_from_counts.R</code>）。</li>
+<li><strong>材料和抗体</strong>：需邮件索取。<strong>缓解</strong>：给出标准化索取邮件模板与替代方案（商业抗体/外包服务）。</li>
+</ol>
+<h2 id="4">4. 数据可得性速查</h2>
+<table>
+<thead>
+<tr>
+<th>数据</th>
+<th>登录号/地址</th>
+<th>类型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RNA-seq</td>
+<td>PRJNA1375655</td>
+<td>转录组 raw reads</td>
+</tr>
+<tr>
+<td>CUT&amp;Tag</td>
+<td>PRJNA1376258</td>
+<td>CUT&amp;Tag raw reads</td>
+</tr>
+<tr>
+<td>蛋白质组/泛素化组</td>
+<td>PXD071875（ProteomeXchange / PRIDE）</td>
+<td>质谱</td>
+</tr>
+<tr>
+<td>3K 水稻基因组</td>
+<td>https://snp-seek.irri.org</td>
+<td>SNP/Indel/SV</td>
+</tr>
+<tr>
+<td>土壤氮含量</td>
+<td>http://globalchange.bnu.edu.cn（Global Soil Data set, 5′×5′）</td>
+<td>栅格</td>
+</tr>
+<tr>
+<td>水稻种植面积</td>
+<td>HYDE 3.2.1, doi 10.17026/dans-25g-gez3</td>
+<td>栅格</td>
+</tr>
+<tr>
+<td>OsMADS2/16 同源蛋白</td>
+<td>PLAZA (bioinformatics.psb.ugent.be/plaza)</td>
+<td>序列</td>
+</tr>
+<tr>
+<td>联系人</td>
+<td>shanli@njau.edu.cn</td>
+<td>转基因材料</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5">5. 结论</h2>
+<p><strong>可复现性评分：6/10</strong>。核心科学结论有大量互补证据支撑（遗传 + 分子 + 组学 + 田间），可信度高；但"第三方端到端复现"受限于无代码、表型数据不公开与材料可得性。因此本项目采用<strong>分层复现策略</strong>：计算层做到"用公开数据重算并得到一致趋势"，湿实验层给出"可执行的验证实验设计"，并对可靠性做正交检验。</p></article></section>
+<section class="doc" id="doc-7"><div class="doc-label">case-study/reproduction/README.md</div><article class="markdown-body"><h1 id="reproduction-package">复现方案总览（Reproduction Package）</h1>
+<p>针对 Qin et al. 2026 <em>Sci Adv</em> "OsMADS2-mediated hormonal cross-talk" 的分层复现包。</p>
+<h2 id="_1">复现策略</h2>
+<p>论文<strong>未提供原始代码</strong>，表型原始数据不公开，关键材料需索取。因此采用<strong>三层复现</strong>：</p>
+<ul>
+<li><strong>层 1（计算复现，可立即执行）</strong>：用公开组学数据重做 RNA-seq DEG、CUT&amp;Tag peak/motif、3K 单倍型、土壤 N 相关；用文内公式复算 ¹⁵N 吸收速率。</li>
+<li><strong>层 2（湿实验复现，需材料/平台）</strong>：按论文方法执行 ¹⁵N 示踪、qRT-PCR、互作/结合验证、田间试验。</li>
+<li><strong>层 3（正交验证）</strong>：用不同数据来源/方法交叉验证核心结论（详见 <code>../verification/可靠性验证方案.md</code>）。</li>
+</ul>
+<h2 id="_2">目录</h2>
+<pre><code>reproduction/
+├── README.md                  # 本文件
+├── 参数记录.md                # 可复现性参数清单（软件版本、阈值、随机种子）
+├── data/
+│   ├── n15_example.csv        # ¹⁵N 公式演示数据（虚构，仅验算公式）
+│   └── phenotype_example.csv  # NUE 指标演示数据（供 nue_metrics.py）
+├── scripts/
+│   ├── n15_uptake.py          # ¹⁵N 吸收速率公式复算（纯 Python）
+│   ├── deg_from_counts.R      # RNA-seq 差异表达（DESeq2 + BH-FDR）
+│   ├── cuttag_repro.sh        # CUT&amp;Tag 重分析流程（fastp→Rsubread→MACS2→HOMER）
+│   ├── haplotype_3k.R         # 3K 单倍型 + RAxML 系统发育 + 频率统计
+│   └── soilN_corr.R           # 单倍型频率-土壤 N 相关分析
+└── results/                   # 运行输出（.gitignore 占位）
+</code></pre>
+<h2 id="_3">快速开始</h2>
+<pre><code class="language-bash"># 1) 公式验算（无需数据，立即运行）
+python scripts/n15_uptake.py --demo
+
+# 2) 用自带演示数据验算 ¹⁵N
+python scripts/n15_uptake.py data/n15_example.csv -o results/n15_out.csv
+
+# 3) skill 自带的 NUE 指标计算（若你有表型 CSV）
+python &lt;skill_dir&gt;/scripts/nue_metrics.py data/phenotype_example.csv --help
+</code></pre>
+<h2 id="_4">重要提醒</h2>
+<ol>
+<li><code>data/*.csv</code> 中的数值是<strong>演示数据</strong>，不是论文真实数据（论文未公开逐株表型）。真实分析请替换为自己的实测值或从图中 digitize。</li>
+<li>组学脚本需要用户先自行下载公开数据（登录号见 <code>../reports/02_可复现性评估.md</code>），并配置参考基因组索引。</li>
+<li>所有脚本显式打印软件版本与参数，运行后请保存日志到 <code>results/</code> 以满足可复现性要求。</li>
+</ol></article></section>
+<section class="doc" id="doc-8"><div class="doc-label">case-study/reproduction/参数记录.md</div><article class="markdown-body"><h1 id="reproducibility-parameter-log">复现参数记录表（Reproducibility Parameter Log）</h1>
+<blockquote>
+<p>目的：弥补原论文"未报告原始代码"的缺陷。运行任何脚本前填写实际使用值，保证结果可追溯。</p>
+</blockquote>
+<h2 id="0">0. 环境（填写实际值）</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>论文描述</th>
+<th>本次复现实际值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>操作系统</td>
+<td>未说明</td>
+<td><em>待填</em></td>
+</tr>
+<tr>
+<td>R 版本 / DESeq2</td>
+<td>未说明</td>
+<td><em>待填</em></td>
+</tr>
+<tr>
+<td>fastp</td>
+<td>未说明版本</td>
+<td>建议 ≥0.23</td>
+</tr>
+<tr>
+<td>Rsubread / MACS2 / HOMER</td>
+<td>未说明版本</td>
+<td>建议 MACS2 ≥2.2.9</td>
+</tr>
+<tr>
+<td>RAxML</td>
+<td>未说明版本</td>
+<td>建议 RAxML-NG 或 RAxML 8</td>
+</tr>
+<tr>
+<td>Python</td>
+<td>未说明</td>
+<td><em>待填</em></td>
+</tr>
+<tr>
+<td>随机种子</td>
+<td>未报告</td>
+<td>建议固定 12345</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1">1. 组学分析参数</h2>
+<table>
+<thead>
+<tr>
+<th>分析</th>
+<th>论文给定参数</th>
+<th>本项目默认设置</th>
+<th>证据级别</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RNA-seq DEG</td>
+<td>FC&gt;1.5, P&lt;0.05</td>
+<td>同左 + 追加 BH-FDR&lt;0.1 输出列</td>
+<td>论文明确</td>
+</tr>
+<tr>
+<td>RNA-seq 参考基因组</td>
+<td>Nipponbare</td>
+<td>需选 MSU7 / IRGSP-1.0 并记录</td>
+<td>论文模糊（写 Nipponbare）</td>
+</tr>
+<tr>
+<td>读段比对软件</td>
+<td>"方法描述见前文献(5)"</td>
+<td>HISAT2/STAR 二选一，记录版本</td>
+<td>论文引用外部</td>
+</tr>
+<tr>
+<td>CUT&amp;Tag 过滤</td>
+<td>Q≤20、&lt;20 bp、去接头</td>
+<td>fastp 默认 + 上述阈值</td>
+<td>论文明确</td>
+</tr>
+<tr>
+<td>CUT&amp;Tag 比对</td>
+<td>Rsubread → IRGSP-1.0</td>
+<td>同左</td>
+<td>论文明确</td>
+</tr>
+<tr>
+<td>MACS2</td>
+<td>BAMPE 模式，q&lt;0.05，HA 空载体对照</td>
+<td>同左；effective genome size 需填（水稻 ~3.7e8）</td>
+<td>部分明确</td>
+</tr>
+<tr>
+<td>FRiP</td>
+<td>计算并报告</td>
+<td>脚本输出</td>
+<td>论文明确</td>
+</tr>
+<tr>
+<td>靶基因定义</td>
+<td>基因体 ±5 kb，FC&gt;1.5 且 Padj&lt;0.05</td>
+<td>同左</td>
+<td>论文明确</td>
+</tr>
+<tr>
+<td>HOMER motif</td>
+<td>de novo，peak 文件输入</td>
+<td>同左；motif 长度参数记录</td>
+<td>论文明确</td>
+</tr>
+<tr>
+<td>3K 过滤</td>
+<td>MAF≥0.01，缺失≤0.2</td>
+<td>同</td>
+<td>论文明确</td>
+</tr>
+<tr>
+<td>系统发育</td>
+<td>RAxML ML，1000 bootstrap</td>
+<td>同</td>
+<td>论文明确</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2">2. 生理/表型参数</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>论文给定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>氮水平</td>
+<td>1N / 0.6N / 0.3N / 0.15N</td>
+</tr>
+<tr>
+<td>¹⁵N 示踪</td>
+<td>2.5 mM K¹⁵NO₃（98% atom excess），5 min 脉冲，80℃ 72 h</td>
+</tr>
+<tr>
+<td>Rstd</td>
+<td>大气 N₂ 的 ¹⁵N/¹⁴N 比（约 0.003676）</td>
+</tr>
+<tr>
+<td>生物学重复</td>
+<td>n=3（生理/分子），n=16（产量）</td>
+</tr>
+<tr>
+<td>统计</td>
+<td>Student's t；Duncan 多重比较 P&lt;0.05；means ± SEM</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3">3. 随机种子与版本控制</h2>
+<ul>
+<li>本项目所有 R 脚本在头部设置 <code>set.seed(20261215)</code> 以便重现抽样/排列。</li>
+<li>建议运行 <code>sessionInfo()</code> 并保存至日志。</li>
+<li>参考基因组 FASTA/GFF 的下载日期与校验值（md5）请记录在此。</li>
+</ul></article></section>
+<section class="doc" id="doc-9"><div class="doc-label">case-study/verification/可靠性验证方案.md</div><article class="markdown-body"><h1 id="reliability-validation-plan">可靠性验证方案（Reliability Validation Plan）</h1>
+<blockquote>
+<p>目标：不只"复现结果"，而是<strong>检验论文结论是否可靠</strong>——针对 <code>01_文献分析报告.md</code> 第 6 节列出的 6 个隐忧，逐条设计验证实验/分析。
+适用对象：Qin et al. 2026 <em>Sci Adv</em>, DOI: 10.1126/sciadv.aeh1492</p>
+</blockquote>
+<hr />
+<h2 id="_1">验证策略总览</h2>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>针对隐忧</th>
+<th>验证类型</th>
+<th>是否需要作者材料</th>
+<th>优先级</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V1</td>
+<td>无原始代码 → 计算偏差</td>
+<td>计算可复现性复核</td>
+<td>否（用公开数据）</td>
+<td>高</td>
+</tr>
+<tr>
+<td>V2</td>
+<td>表型数据不公开 → 数值无法核对</td>
+<td>趋势一致性验证</td>
+<td>否/部分</td>
+<td>高</td>
+</tr>
+<tr>
+<td>V3</td>
+<td>多重检验（DEG 未 FDR）</td>
+<td>统计稳健性再分析</td>
+<td>否</td>
+<td>高</td>
+</tr>
+<tr>
+<td>V4</td>
+<td>田间仅两点、样本量有限</td>
+<td>环境稳健性评估</td>
+<td>是</td>
+<td>中</td>
+</tr>
+<tr>
+<td>V5</td>
+<td>3896-bp SV 因果性缺口</td>
+<td>精准编辑回证</td>
+<td>是</td>
+<td>高</td>
+</tr>
+<tr>
+<td>V6</td>
+<td>定制抗体/材料门槛</td>
+<td>正交试剂替换验证</td>
+<td>是</td>
+<td>中</td>
+</tr>
+<tr>
+<td>V7</td>
+<td>土壤 N-单倍型相关≠因果</td>
+<td>地理相关稳健性检验</td>
+<td>否</td>
+<td>中</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="v1">V1｜计算可复现性复核（无代码问题的应对）</h2>
+<p><strong>做法</strong>：用公开数据（PRJNA1375655 / PRJNA1376258）跑本项目脚本，与论文报告的"674 个 RNA-seq∩CUT&amp;Tag 靶基因、C(A/T)₈G motif、DEG 方向"逐项核对。</p>
+<ul>
+<li><strong>判据 1</strong>：CUT&amp;Tag HOMER 结果中 CArG 变体 C(A/T)₈G 是否显著富集（p&lt;1e-5）。</li>
+<li><strong>判据 2</strong>：靶基因集中是否包含 OsNRT1.1B/OsNPF2.4/OsNIA1/OsNIA2/OsYUCCA6/OsTAA1。</li>
+<li><strong>判据 3</strong>：双抑制株系中这些基因 log2FC 显著为负（q&lt;0.1）。</li>
+<li><strong>不一致处理</strong>：先统一参考基因组版本（MSU7 vs IRGSP-1.0）与基因 ID 映射；仍不一致则记录为"计算不可复现"，不能简单采信论文数值。</li>
+</ul>
+<h2 id="v2">V2｜趋势一致性验证（表型数据缺失的应对）</h2>
+<p>论文未给逐株表型，只有柱状图。用<strong>两个独立来源</strong>交叉验证趋势方向：</p>
+<ol>
+<li><strong>组学独立验证</strong>：若双抑制株系中氮代谢/生长素基因下调（V1 判据 3），则从分子层面支持"OsMADS2 正调控 N 吸收"的方向。</li>
+<li><strong>文献三角验证</strong>：查独立研究（skill <code>protocols-and-literature.md</code> 中 RNR10-DNR1-auxin、OsGATA8-H、OsNR2 等）是否已报道 OsMADS 类或同一通路的 NUE 效应；若一致，增强可信度。</li>
+<li>若可获得作者原始表型（邮件索取），用 <code>n15_uptake.py</code> 复算并与图中值比对（误差应在图示 SEM 范围内）。</li>
+</ol>
+<p><strong>判据</strong>：至少两个独立来源方向一致。</p>
+<h2 id="v3">V3｜统计稳健性再分析（多重检验问题的应对）</h2>
+<ul>
+<li>运行 <code>deg_from_counts.R</code>，同时看论文标准（P&lt;0.05）与严格标准（BH-FDR&lt;0.1）下的差异基因数。</li>
+<li><strong>稳健性判据</strong>：关键靶基因在两种标准下均显著 → 结论稳健；若仅在宽松标准显著，则标注"假阳性风险"。</li>
+<li>对 Duncan 多重比较：检查论文是否跨多个性状做了校正；建议对 n=3 的指标补充效应量（Cohen's d）与 95% CI，避免仅凭 P 值下结论。</li>
+<li>对 n=16 的产量数据：要求报告原始分布（正态性、离群值），必要时用非参数检验复核。</li>
+</ul>
+<h2 id="v4">V4｜环境稳健性评估（田间局限的应对）</h2>
+<ul>
+<li>论文仅海南陵水 + 安徽合肥两点、未明确多年重复。设计为<strong>多点多年验证试验</strong>：≥3 地点 × ≥2 年，随机区组、≥3 重复。</li>
+<li>设置高低氮两水平（对应论文 1N 与 0.3N），记录每点土壤基础氮。</li>
+<li><strong>判据</strong>：WYJ7-D-OsMADS2^hap.I 相对对照的产量增益在多数点/年显著且方向一致；若增益仅个别环境出现，则结论应限定为"特定环境"。</li>
+<li>用 BLUP/混合模型（skill 环节 A：<code>lme4</code>/<code>asreml</code>）合并多环境数据估计稳定效应。</li>
+</ul>
+<h2 id="v53896-bp-sv">V5｜3896-bp SV 因果性回证（核心机制缺口）</h2>
+<p>当前证据：启动子截短 + 瞬时激活显示 SV 削弱表达；但 SV 本身的因果性未被精准编辑直接验证。设计：</p>
+<ol>
+<li><strong>基线</strong>：在籼稻 HJX74（含 SV，高表达）背景中，用 CRISPR-Cas9 精准删除 3896-bp SV → 预期 OsMADS2 表达下降、¹⁵N 吸收降低。</li>
+<li><strong>互补</strong>：在粳稻（无 SV，低表达）背景中，用碱基编辑/同源重组插入 SV → 预期表达与吸收变化方向相反（依据论文逻辑，插入应削弱，故设计为删除 SV 的籼稻与天然粳稻对比）。</li>
+<li><strong>回补</strong>：在删除 SV 材料中过表达 OsMADS2（CDS 不受 SV 影响）→ 若表型恢复，证明效应通过 OsMADS2 而非邻接基因。</li>
+<li><strong>判据</strong>：编辑材料表型与论文 NIL（HJX74 vs SSSL-LR89）方向一致，且回补恢复。</li>
+</ol>
+<h2 id="v6">V6｜正交试剂替换验证（材料/抗体门槛的应对）</h2>
+<ul>
+<li>自制一抗无法获取时：改用<strong>商业多克隆抗体</strong>或<strong>表位标签（Flag/HA）敲入</strong>株系，用抗标签抗体检测，避免依赖定制抗体。</li>
+<li>互作验证：除 Co-IP/Pull-down 外，加做<strong>BiFC</strong> 或 <strong>LCI（分裂荧光素酶互补成像）</strong> 作为正交方法（论文已用 SFLC，可再加 BiFC 交叉）。</li>
+<li>DNA 结合：除 EMSA/ChIP 外，加做 <strong>DNA pull-down</strong> 或 <strong>SPR</strong> 测定结合亲和力。</li>
+<li><strong>判据</strong>：至少两种正交方法得出一致结论，降低单一方法假阳性风险。</li>
+</ul>
+<h2 id="v7">V7｜地理相关稳健性检验（相关≠因果）</h2>
+<ul>
+<li>用 <code>soilN_corr.R</code> 重算 39 国 Pearson 相关；补充 <strong>Spearman 秩相关</strong> 与 <strong>偏相关</strong>（控制纬度、水稻种植面积、亚群结构等混杂）。</li>
+<li>检查品种来源地归属误差：对归属存疑的材料做敏感性分析（剔除后重算）。</li>
+<li><strong>判据</strong>：控制混杂后相关性方向仍稳定 → 支持"适应低氮"假说；若消失，则结论降级为"描述性相关"。</li>
+<li>最终因果仍需 V5 的功能实验支撑。</li>
+</ul>
+<hr />
+<h2 id="_2">验证优先级与可执行性</h2>
+<table>
+<thead>
+<tr>
+<th>优先级</th>
+<th>编号</th>
+<th>是否可立即执行</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0（立即）</td>
+<td>V1, V3, V7（计算部分）</td>
+<td>✅ 有公开数据与脚本</td>
+</tr>
+<tr>
+<td>P1（需数据/材料）</td>
+<td>V2, V5, V6</td>
+<td>⚠️ 需作者材料或湿实验平台</td>
+</tr>
+<tr>
+<td>P2（长期）</td>
+<td>V4</td>
+<td>⚠️ 需多年多点田间</td>
+</tr>
+</tbody>
+</table>
+<p><strong>结论性判据（总体）</strong>：
+- 若 V1/V3/V7 与论文一致，且 V2 组学方向一致 → 论文主要结论<strong>可靠</strong>。
+- 若 V5 精准编辑回证成功 → <strong>机制因果确立</strong>。
+- 若计算复核出现系统性不一致 → 论文结论需重新审视，不可直接采信。</p></article></section>
+    <div class="footer">Generated from repo Markdown · Rice NUE Research Kit · 2026</div>
+  </div>
+</main>
+</div>
+<script>
+function setActive(el){
+  document.querySelectorAll('.nav-item').forEach(function(n){n.classList.remove('active')});
+  el.classList.add('active');
+  if(window.innerWidth<=820){document.getElementById('sidebar').classList.remove('open')}
+}
+function toggleMenu(){document.getElementById('sidebar').classList.toggle('open')}
+window.addEventListener('scroll',function(){
+  var secs=document.querySelectorAll('.doc'),cur=null;
+  secs.forEach(function(s){if(s.getBoundingClientRect().top<=120){cur=s}});
+  if(cur){var id=cur.id;document.querySelectorAll('.nav-item').forEach(function(n){
+    n.classList.toggle('active',n.getAttribute('href')==='#'+id)})}
+});
+</script>
+</body>
+</html>
